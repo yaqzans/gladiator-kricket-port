@@ -9,8 +9,9 @@
 
 <p align="center"><a href="https://yaqzans.github.io/gladiator-kricket-port/"><img src="docs/poster.png" width="860" alt="The website: a drawing of a phone in a Roman arena with a cricket pitch on its screen"></a></p>
 
-> **There is no ready-made app here, and no game code, art or sound.** The game belongs to its makers, so this repo
-> holds only the port. You bring your own copy of the original game file and build the app from it.
+> **The full game works, but it can't be shared here for legal reasons.** It belongs to its original makers, and that is
+> the only reason there is no download. This repo has the port only, with no game code, art or sound: bring your own copy
+> of the original game file and build the app from it.
 
 ## At a glance
 
