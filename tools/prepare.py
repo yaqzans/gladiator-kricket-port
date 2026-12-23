@@ -3,7 +3,7 @@
 This repo has no game code, art or sound in it. This script takes the original
 GladiatorKricket J2ME jar from your own disk and:
   1. decompiles it with JADX (must be version 1.5.6, the patch is made against its output)
-  2. applies tools/game-fixes.patch (decompile errors fixed, see PORTING.md)
+  2. applies tools/game-fixes.patch (decompile errors fixed, see README.md)
   3. copies the images, sounds and map file next to the code as Java resources
 
 Then build with: gradlew assembleDebug

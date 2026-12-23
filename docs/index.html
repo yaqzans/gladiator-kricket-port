@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gladiator Kricket for Android: a fan port</title>
+<meta name="description" content="An Android port of a 2011 Java phone cricket game: full screen, touch controls, exact save and resume. Bring your own copy of the game.">
+<meta property="og:title" content="Gladiator Kricket for Android: a fan port">
+<meta property="og:description" content="An Android port of a 2011 Java phone cricket game: full screen, touch controls, exact save and resume. Bring your own copy of the game.">
+<meta property="og:image" content="https://yaqzans.github.io/gladiator-kricket-port/poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
+a{color:var(--link)}
+img,video,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600}
+.brand img{width:36px;height:36px}
+.links{display:flex;gap:26px;font-size:15.5px}
+h1{font-size:62px;line-height:1.05;letter-spacing:-1.6px;margin:0 0 20px;text-wrap:balance}
+h2{font-size:40px;line-height:1.14;letter-spacing:-.8px;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 14px}
+.lead{font-size:21px;line-height:1.5;margin:0 0 30px}
+.btn{display:inline-block;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;padding:15px 27px;border-radius:10px;border:1px solid transparent}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.meta{font-size:15px;margin:16px 0 0;opacity:.8}
+.feat{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;padding:96px 0 0}
+.feat.flip{grid-template-columns:1.2fr .8fr}
+.feat.flip .text{order:2}
+.text p,.sub{color:var(--sub);max-width:46ch}
+.sec{padding:96px 0 0}
+.win{margin:0;border-radius:11px;overflow:hidden;background:#1b1b1d;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 34px 80px rgba(10,14,30,.32)}
+.win .bar{display:flex;align-items:center;gap:9px;height:36px;padding:0 0 0 12px;background:#2b2b2e;color:#dcdce0;font-size:13px}
+.win .bar{white-space:nowrap}
+.win .bar img{width:17px;height:17px}
+.win .bar svg{margin-left:auto;width:132px;height:36px;flex:none}
+.win>img,.win video{display:block;width:100%;height:auto}
+.play{position:relative}
+.play button{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;padding:6px 13px;font:13px "Segoe UI",sans-serif;background:rgba(0,0,0,.62);color:#fff;cursor:pointer}
+.spec{width:100%;border-collapse:collapse;margin-top:22px}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--line)}
+.spec th{width:230px;font-weight:600}
+.spec td{color:var(--sub)}
+.cta{text-align:center;padding:120px 0 90px}
+.cta>img{width:100px;height:100px}
+.cta h2{margin:20px 0 10px}
+.cta p{color:var(--sub);margin-bottom:28px}
+.cta .btns{justify-content:center}
+.sib{color:var(--sub);margin-top:34px!important}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding:28px 0 46px}
+@media (max-width:860px){
+  .wrap{padding:0 22px}
+  h1{font-size:42px;letter-spacing:-1px}
+  h2{font-size:30px}
+  .lead{font-size:19px}
+  .links a:not(:last-child){display:none}
+  .feat,.feat.flip{grid-template-columns:1fr;gap:32px;padding-top:72px}
+  .feat.flip .text{order:0}
+  .sec{padding-top:72px}
+  .spec th,.spec td{display:block;width:auto;padding-right:0}
+  .spec td{border:0;padding-top:0}
+  .spec th{padding-bottom:2px}
+  .cta{padding:84px 0 64px}
+}
+
+:root{--bg:#f3e3c3;--ink:#33170f;--sub:#6a4636;--line:#dcc294;--link:#8c1f1b;--btn:#8c1f1b;--btnink:#fff4dc}
+h1,h2,.brand{font-family:Cinzel,Georgia,serif}
+h1{font-weight:800;letter-spacing:-.5px;font-size:64px}h2{font-weight:800;letter-spacing:-.2px;font-size:36px}
+.top{background:#6b1512;color:#fff1d6}
+.top .btn{background:#e9c98f;color:#3b0f0b}.top .btn.ghost{background:none;color:#fff1d6}
+.top :focus-visible{outline-color:#e9c98f}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:30px 0 0}
+.hero .lead{color:#f0d3ae;max-width:36ch}
+.hero .t{padding-bottom:70px}
+.hero svg{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
+.tell{background:#e9c98f;padding:26px 0}
+.tell p{margin:0;font-size:18.5px;max-width:86ch}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin:28px 0 0;padding:0;list-style:none;counter-reset:n}
+.flow li{background:#fbf2dd;border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+.flow strong{display:block;font-size:20px;margin-bottom:6px}
+.flow span{color:var(--sub)}
+.art{background:#4f7a35;border-radius:18px;overflow:hidden}
+.art svg{display:block;width:100%;height:auto}
+@media (max-width:860px){.hero,.flow{grid-template-columns:1fr}.hero{gap:10px}.hero .t{padding-bottom:20px}h1{font-size:42px}h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <nav><a class="brand" href="./"><img src="icon.svg" alt="">Gladiator Kricket</a><div class="links"><a href="#play">How it plays</a><a href="#build">Build it</a><a href="https://github.com/yaqzans/gladiator-kricket-port">GitHub</a></div></nav>
+ <div class="hero"><div class="t"><h1>A 2011 phone game, back in the arena.</h1><p class="lead">An Android port of Gladiator Kricket, a cricket game for Java phones. Same game, now full screen and played by touch.</p>
+ <div class="btns"><a class="btn" href="#build">Build it yourself</a><a class="btn ghost" href="https://github.com/yaqzans/gladiator-kricket-port">Source code</a></div></div><svg viewBox="0 0 520 560" role="img" aria-label="Drawing: a phone standing in a Roman arena, with a cricket pitch on its screen">
+<path d="M0 72h520v150H0z" fill="#8c2a20"/><path d="M0 66h520v10H0zM0 138h520v8H0z" fill="#b5532f"/><path d="M14 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M64 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M114 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M164 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M214 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M264 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M314 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M364 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M414 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M464 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M514 214v-52a17 17 0 0 1 34 0v52z" fill="#4a0d0b"/><path d="M18 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M68 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M118 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M168 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M218 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M268 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M318 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M368 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M418 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M468 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/><path d="M518 132v-34a13 13 0 0 1 26 0v34z" fill="#4a0d0b"/>
+<path d="M0 222h520v338H0z" fill="#d9ae6a"/><ellipse cx="260" cy="545" rx="190" ry="20" fill="#b98a48"/>
+<rect x="142" y="28" width="236" height="518" rx="34" fill="#1e0c08"/><clipPath id="s"><rect x="152" y="38" width="216" height="498" rx="25"/></clipPath>
+<g clip-path="url(#s)"><path d="M152 38h216v498H152z" fill="#5c8a3c"/><path d="M152 38h216v86H152z" fill="#47702d"/><ellipse cx="260" cy="330" rx="168" ry="232" fill="none" stroke="#fff4dc" stroke-opacity=".45" stroke-width="3" stroke-dasharray="9 9"/>
+<path d="M222 150h76l30 330H192z" fill="#dcb673"/><path d="M216 214h88M200 402h120" stroke="#fff4dc" stroke-width="3"/>
+<g fill="#fff4dc"><rect x="249" y="166" width="4" height="30" rx="1"/><rect x="258" y="166" width="4" height="30" rx="1"/><rect x="267" y="166" width="4" height="30" rx="1"/><rect x="249" y="161" width="22" height="3.5" rx="1"/></g><g fill="#fff4dc"><rect x="241" y="420" width="6.8" height="51.0" rx="1"/><rect x="256.3" y="420" width="6.8" height="51.0" rx="1"/><rect x="271.6" y="420" width="6.8" height="51.0" rx="1"/><rect x="241" y="411.5" width="37.4" height="5.95" rx="1"/></g>
+<path d="M262 212q-18 70 6 142" stroke="#fff4dc" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/>
+<circle cx="269" cy="366" r="13" fill="#a51f1a"/><path d="M261 357q10 9 16 18" stroke="#fff4dc" stroke-width="2" fill="none"/>
+<g transform="rotate(38 330 400)"><rect x="318" y="350" width="22" height="82" rx="7" fill="#f0d9a8"/><rect x="325" y="318" width="8" height="36" rx="4" fill="#3b0f0b"/></g></g></svg></div>
+</div></header>
+<div class="tell"><div class="wrap"><p><strong>There is no ready-made app to download here.</strong> The game belongs to its makers, so this project holds only the port. You bring your own copy of the original game file, and it builds the app from that.</p></div></div>
+<main class="wrap">
+ <section class="feat" id="play"><div class="text"><h2>Touch to swing. Swipe to aim.</h2><p>Touch anywhere and the bat swings at that instant, just like pressing 5 on the old phone. Timing still decides everything.</p><p>Swiping to choose your shot is an extra the original didn't have. A plain tap keeps the game's own choice.</p></div><div class="art"><svg viewBox="0 0 640 400" role="img" aria-label="Drawing: swiping down hits the ball straight, left and right hit it square, and diagonals go in between">
+<path d="M0 0h640v400H0z" fill="#4f7a35"/><path d="M288 0h64l34 400H254z" fill="#dcb673"/>
+<g stroke="#fff4dc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M258 176H128M150 154l-24 22 24 22M382 176h130M490 154l24 22-24 22M320 246v96M298 320l22 24 22-24"/><path d="M272 226l-76 76M198 272l-4 32 32-3M368 226l76 76M442 272l4 32-32-3" stroke-opacity=".65"/></g>
+<circle cx="320" cy="176" r="40" fill="#fff4dc" fill-opacity=".25"/><circle cx="320" cy="176" r="23" fill="#a51f1a"/><path d="M306 160q17 15 27 32" stroke="#fff4dc" stroke-width="3" fill="none"/>
+<g fill="#fff4dc" font-family="Segoe UI,sans-serif" font-size="21" font-weight="600" text-anchor="middle"><text x="72" y="183">Square</text><text x="568" y="183">Square</text><text x="320" y="380" fill="#4a2413">Straight</text></g></svg></div></section>
+ <section class="sec"><h2>What the port changes</h2><table class="spec"><tr><th>The picture</th><td>Redrawn at four times the detail and stretched to the shape of your phone, with no keypad on screen</td></tr><tr><th>The rules</th><td>Unchanged, apart from how a match ends (next line). Scoring, catches, fielding and the lions work as they did, at the original speed.</td></tr><tr><th>Winning</th><td>Reaching the target ends the match with the game's own win scene. The original kept batting until the balls ran out.</td></tr><tr><th>Interruptions</th><td>A call, the home button or unplugged headphones pause the match</td></tr><tr><th>Coming back</th><td>Close the app mid-match and it returns to the exact same ball, score and lives</td></tr></table></section>
+ <section class="sec" id="build"><h2>Build it yourself</h2><p class="sub" style="max-width:62ch">You need some experience with Android tools. The full steps are on GitHub.</p>
+ <ol class="flow"><li><strong>1. Bring the game</strong><span>Your own copy of the original Java phone file. The page on GitHub says which version.</span></li><li><strong>2. Run the script</strong><span>It unpacks the game on your computer and applies the fixes that make it run properly.</span></li><li><strong>3. Build the app</strong><span>Android's own tools turn the result into an app for your phone.</span></li></ol>
+ <p style="margin-top:26px"><a class="btn" href="https://github.com/yaqzans/gladiator-kricket-port#build">Open the build steps</a></p></section>
+ <section class="sec"><h2>Under the armour</h2><p class="sub" style="max-width:66ch">The original is about 5,000 lines of code written for phones that no longer exist. Instead of rewriting it, the port keeps that code and gives it a small stand-in for the old phone: its screen, sound, keys and storage. That is why it plays the same.</p>
+ <table class="spec"><tr><th>Tested on</th><td>An Android 14 emulator, from first ball to winning and losing a match. Touch feel and sound on a real phone have not been formally tested.</td></tr><tr><th>Price</th><td>Free</td></tr></table></section>
+ <section class="cta"><img src="icon.svg" alt=""><h2>Still have the old game file?</h2><p>Bring it back to life.</p><div class="btns"><a class="btn" href="https://github.com/yaqzans/gladiator-kricket-port#build">Open the build steps</a></div></section>
+ <footer>Port by <a href="https://github.com/yaqzans">yaqzans</a>. Gladiator Kricket belongs to its original makers, who are not involved in this project. The drawings on this page are not from the game.</footer>
+</main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
+</body>
+</html>

@@ -1,28 +1,51 @@
-# Gladiator Kricket for Android
+<p align="center"><img src="docs/icon.svg" width="104" alt="Icon: cricket stumps on a round shield"></p>
 
-An Android port of *Gladiator Kricket*, a 2011 J2ME (Java phone) cricket game. It plays the
-original game by touch, scaled up to fill a modern phone screen with sharp pixels.
+<h1 align="center">Gladiator Kricket for Android</h1>
 
-**This repo contains no game code, art or sound.** You need your own copy of the original
-jar (`gladiatorc_*.jar`, sha256 `e4d62988...3745`). A script decompiles it on your machine,
-applies the fixes in `tools/game-fixes.patch`, and the Android build does the rest.
+<p align="center">A 2011 cricket game for Java phones, made to run full screen on Android and play by touch.</p>
 
-## How it works
+<p align="center"><a href="#build"><b>Build it yourself</b></a><br>
+<a href="https://yaqzans.github.io/gladiator-kricket-port/">See the website</a></p>
 
-The original game is ~5,000 lines of obfuscated Java written against the MIDP 2.0 phone API.
-Instead of rewriting it, this port keeps that code and supplies its own small implementation
-of the parts of `javax.microedition.*` the game actually calls:
+<p align="center"><a href="https://yaqzans.github.io/gladiator-kricket-port/"><img src="docs/poster.png" width="860" alt="The website: a drawing of a phone in a Roman arena with a cricket pitch on its screen"></a></p>
 
-| Piece | What it does |
-|---|---|
-| `javax/microedition/lcdui/Graphics.java` | MIDP drawing on an Android `Canvas`: anchors, `setClip`, all 8 `drawRegion` transforms |
-| `javax/microedition/lcdui/Canvas.java`, `gk/Host.java` | The game's own loop calls `serviceRepaints()`; each call renders one 240x320 frame |
-| `javax/microedition/media/Player.java` | MIDI music and effects through Android `MediaPlayer` |
-| `javax/microedition/rms/RecordStore.java` | Save data (unlocked matches, scores) in app storage |
-| `gk/GameView.java` | Scales the frame to the screen, turns touches into the phone's key presses |
-| `gk/Snapshot.java`, `gk/Host.java` | Exact save and resume of a match; pause on calls / audio focus loss |
+> **There is no ready-made app here, and no game code, art or sound.** The game belongs to its makers, so this repo
+> holds only the port. You bring your own copy of the original game file and build the app from it.
 
-### Playing it
+## At a glance
+
+- **Same game**, with one change: reaching the target ends the match. The other rules, timing, catches, fielding and the lions are the original's own code, at the original speed.
+- **Fills the screen**, redrawn at four times the detail, with no keypad on screen.
+- **Touch to swing**, or swipe to choose the shot (an extra; a plain tap keeps the game's own choice).
+- **Picks up where you left off**, down to the ball in flight, even if Android closed the app.
+- **Tested** on an Android 14 emulator: see [TESTING.md](TESTING.md). Touch feel and sound on a real phone have not
+  been formally tested.
+
+## Build
+
+You need your own copy of the original game file (`gladiatorc_*.jar`, sha256 `e4d62988...3745`). A script decompiles
+it on your machine, applies the fixes in `tools/game-fixes.patch`, and the Android build does the rest.
+
+Needs JDK 17, the Android SDK (platform 35, build-tools 35), Python 3 and
+[JADX 1.5.6](https://github.com/skylot/jadx/releases/tag/v1.5.6).
+
+```bash
+python tools/prepare.py path/to/gladiatorc.jar path/to/jadx/bin/jadx
+# optional, for the HD graphics (needs PyTorch; ~15 min on a CPU):
+python tools/upscale.py RealESRGAN_x4plus_anime_6B.pth app/src/main/resources app/src/main/resources/hd
+./gradlew assembleDebug
+```
+
+The menu label images are small serif text the upscaler garbles, so they are redrawn with
+`python tools/menu_labels.py Cinzel.ttf <original images> app/src/main/resources/hd` (Cinzel,
+SIL Open Font License, github.com/google/fonts ofl/cinzel).
+
+Without the HD images the game still runs, drawn from the original pixels. The Real-ESRGAN
+weights are on github.com/xinntao/Real-ESRGAN (release v0.2.2.4).
+
+The APK is in `app/build/outputs/apk/debug/`.
+
+## How it plays
 
 The game is redrawn in HD and fills the whole screen; there are no on-screen keypads.
 
@@ -47,7 +70,7 @@ The game is redrawn in HD and fills the whole screen; there are no on-screen key
   batting until the balls ran out).
 - **Pause:** the small button at the top right, or Android back (the game's own pause).
 
-### Leaving and coming back
+## Leaving and coming back
 
 - Home, an incoming call (even as a banner), another app's sound, or unplugging headphones
   pauses the match the way a call did on the original phone: back to the menu with *Continue*.
@@ -56,6 +79,21 @@ The game is redrawn in HD and fills the whole screen; there are no on-screen key
   *Continue* (that match) or *New Game*.
 - The save is a field-by-field snapshot of the game's objects (`gk/Snapshot.java`); on start
   the match is loaded the normal way, then the saved state is written over it.
+
+## How it works
+
+The original game is ~5,000 lines of obfuscated Java written against the MIDP 2.0 phone API.
+Instead of rewriting it, this port keeps that code and supplies its own small implementation
+of the parts of `javax.microedition.*` the game actually calls:
+
+| Piece | What it does |
+|---|---|
+| `javax/microedition/lcdui/Graphics.java` | MIDP drawing on an Android `Canvas`: anchors, `setClip`, all 8 `drawRegion` transforms |
+| `javax/microedition/lcdui/Canvas.java`, `gk/Host.java` | The game's own loop calls `serviceRepaints()`; each call renders one 240x320 frame |
+| `javax/microedition/media/Player.java` | MIDI music and effects through Android `MediaPlayer` |
+| `javax/microedition/rms/RecordStore.java` | Save data (unlocked matches, scores) in app storage |
+| `gk/GameView.java` | Scales the frame to the screen, turns touches into the phone's key presses |
+| `gk/Snapshot.java`, `gk/Host.java` | Exact save and resume of a match; pause on calls / audio focus loss |
 
 ### Decompiler fixes
 
@@ -71,23 +109,7 @@ Every fix was checked against the original bytecode with `javap -c`:
 
 `tools/game-fixes.patch` contains all of them; the two scripts are kept to show how they were made.
 
-## Build
+## Credits
 
-Needs JDK 17, the Android SDK (platform 35, build-tools 35), Python 3 and
-[JADX 1.5.6](https://github.com/skylot/jadx/releases/tag/v1.5.6).
-
-```bash
-python tools/prepare.py path/to/gladiatorc.jar path/to/jadx/bin/jadx
-# optional, for the HD graphics (needs PyTorch; ~15 min on a CPU):
-python tools/upscale.py RealESRGAN_x4plus_anime_6B.pth app/src/main/resources app/src/main/resources/hd
-./gradlew assembleDebug
-```
-
-The menu label images are small serif text the upscaler garbles, so they are redrawn with
-`python tools/menu_labels.py Cinzel.ttf <original images> app/src/main/resources/hd` (Cinzel,
-SIL Open Font License, github.com/google/fonts ofl/cinzel).
-
-Without the HD images the game still runs, drawn from the original pixels. The Real-ESRGAN
-weights are on github.com/xinntao/Real-ESRGAN (release v0.2.2.4).
-
-The APK is in `app/build/outputs/apk/debug/`.
+Gladiator Kricket belongs to its original makers, who are not involved in this project. The drawings on the website and
+in `docs/` are not from the game.
